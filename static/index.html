@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebText2Speech</title>
+    <meta name="description" content="Convert your text to natural-sounding speech with Kokoro TTS.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-animation">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <main class="container">
+        <header class="header">
+            <div class="logo">
+                <svg class="logo-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 16C11.45 16 11 15.55 11 15V9C11 8.45 11.45 8 12 8C12.55 8 13 8.45 13 9V15C13 15.55 12.55 16 12 16ZM8 14C7.45 14 7 13.55 7 13V11C7 10.45 7.45 10 8 10C8.55 10 9 10.45 9 11V13C9 13.55 8.55 14 8 14ZM16 14C15.45 14 15 13.55 15 13V11C15 10.45 15.45 10 16 10C16.55 10 17 10.45 17 11V13C17 13.55 16.55 14 16 14Z"
+                        fill="currentColor" />
+                </svg>
+                <h1>WebText2Speech</h1>
+            </div>
+            <p class="tagline">Transform your text into natural speech with AI</p>
+        </header>
+
+        <div class="card">
+            <div class="input-section">
+                <label for="text-input" class="input-label">
+                    <span>Enter your text</span>
+                    <span class="char-count"><span id="char-current">0</span> characters</span>
+                </label>
+                <textarea id="text-input" class="text-input"
+                    placeholder="Type or paste your text here... Long texts are automatically chunked and processed."
+                    rows="6"></textarea>
+            </div>
+
+            <div class="settings-section">
+                <div class="settings-row">
+                    <div class="setting-group">
+                        <label for="voice-select" class="setting-label">Voice</label>
+                        <select id="voice-select" class="select-input">
+                            <optgroup label="American Female">
+                                <option value="af_alloy">AF Alloy</option>
+                                <option value="af_aoede">AF Aoede</option>
+                                <option value="af_bella">AF Bella</option>
+                                <option value="af_heart">AF Heart</option>
+                                <option value="af_jessica">AF Jessica</option>
+                                <option value="af_kore">AF Kore</option>
+                                <option value="af_nicole">AF Nicole</option>
+                                <option value="af_nova">AF Nova</option>
+                                <option value="af_river">AF River</option>
+                                <option value="af_sarah" selected>AF Sarah</option>
+                                <option value="af_sky">AF Sky</option>
+                            </optgroup>
+                            <optgroup label="American Male">
+                                <option value="am_adam">AM Adam</option>
+                                <option value="am_echo">AM Echo</option>
+                                <option value="am_eric">AM Eric</option>
+                                <option value="am_fenrir">AM Fenrir</option>
+                                <option value="am_liam">AM Liam</option>
+                                <option value="am_michael">AM Michael</option>
+                                <option value="am_onyx">AM Onyx</option>
+                                <option value="am_puck">AM Puck</option>
+                                <option value="am_santa">AM Santa</option>
+                            </optgroup>
+                            <optgroup label="British Female">
+                                <option value="bf_alice">BF Alice</option>
+                                <option value="bf_emma">BF Emma</option>
+                                <option value="bf_isabella">BF Isabella</option>
+                                <option value="bf_lily">BF Lily</option>
+                            </optgroup>
+                            <optgroup label="British Male">
+                                <option value="bm_daniel">BM Daniel</option>
+                                <option value="bm_fable">BM Fable</option>
+                                <option value="bm_george">BM George</option>
+                                <option value="bm_lewis">BM Lewis</option>
+                            </optgroup>
+                            <optgroup label="Other Languages">
+                                <option value="ef_dora">ES Dora</option>
+                                <option value="em_alex">ES Alex</option>
+                                <option value="ff_siwis">FR Siwis</option>
+                                <option value="hf_alpha">HI Alpha</option>
+                                <option value="hf_beta">HI Beta</option>
+                                <option value="hm_omega">HI Omega</option>
+                                <option value="hm_psi">HI Psi</option>
+                                <option value="if_sara">IT Sara</option>
+                                <option value="im_nicola">IT Nicola</option>
+                                <option value="jf_alpha">JA Alpha</option>
+                                <option value="jf_gongitsune">JA Gongitsune</option>
+                                <option value="jf_nezumi">JA Nezumi</option>
+                                <option value="jf_tebukuro">JA Tebukuro</option>
+                                <option value="jm_kumo">JA Kumo</option>
+                                <option value="pf_dora">PT Dora</option>
+                                <option value="pm_alex">PT Alex</option>
+                                <option value="zf_xiaobei">ZH Xiaobei</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                    <div class="setting-group">
+                        <label for="speed-input" class="setting-label">Speed: <span id="speed-value">1.0</span>x</label>
+                        <input type="range" id="speed-input" class="range-input" min="0.5" max="2.0" step="0.1"
+                            value="1.0">
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="convert-btn" class="btn btn-primary">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M3 9V15H7L12 20V4L7 9H3ZM16.5 12C16.5 10.23 15.48 8.71 14 7.97V16.02C15.48 15.29 16.5 13.77 16.5 12ZM14 3.23V5.29C16.89 6.15 19 8.83 19 12C19 15.17 16.89 17.85 14 18.71V20.77C18.01 19.86 21 16.28 21 12C21 7.72 18.01 4.14 14 3.23Z"
+                            fill="currentColor" />
+                    </svg>
+                    <span class="btn-text">Convert to Speech</span>
+                    <div class="btn-loader"></div>
+                </button>
+            </div>
+
+            <div id="audio-section" class="audio-section hidden">
+                <div class="audio-player">
+                    <audio id="audio-player" controls></audio>
+                </div>
+                <button id="download-btn" class="btn btn-secondary">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M19 9H15V3H9V9H5L12 16L19 9ZM5 18V20H19V18H5Z" fill="currentColor" />
+                    </svg>
+                    <span>Download Audio</span>
+                </button>
+            </div>
+
+            <div id="error-message" class="error-message hidden"></div>
+        </div>
+
+        <footer class="footer">
+            <p>Powered by <a href="https://github.com/nazdridoy/kokoro-tts" target="_blank" rel="noopener">Kokoro
+                    TTS</a></p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

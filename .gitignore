@@ -1,0 +1,15 @@
+/*
+
+# Whitelist project files
+!.gitignore
+!README.md
+!appview.png
+!requirements.txt
+!app.py
+
+# Whitelist static directory
+!/static/
+/static/*
+!/static/index.html
+!/static/script.js
+!/static/style.css
